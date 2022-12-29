@@ -1,5 +1,7 @@
 ## NOTE: This process is still being refined!!
 
+Currently the process works and the generated images resemble the model but so far the generated images have poor quality for some reason. Having a better scheduler like Euler might help?
+
 ## Overview
 We will go from `ckpt` -> `diffusers` -> `mlmodelc`
 
