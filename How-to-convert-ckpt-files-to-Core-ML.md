@@ -20,9 +20,8 @@ We will go from `ckpt` -> `diffusers` -> `mlmodelc`
 1. `pip install omegaconf`
 
 ### Convert `ckpt` -> `diffusers`
-1. Download [this](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) Python script somewhere
+1. Download [this](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) Python script
 1. `python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ./CHECKPOINT_FILE.ckpt --device cpu --extract_ema --dump_path ./diffusers_model`
 
 ### Convert `diffusers` -> `mlmodelc`
-1. `cd ml-stable-diffusion`
 1. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --chunk-unet --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
