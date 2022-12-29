@@ -1,10 +1,12 @@
+## NOTE: This process is still being refined!!
+
+## Overview
+We will go from `ckpt` -> `diffusers` -> `mlmodelc`
+
 ## Definitions
 - ckpt: PyTorch Model Checkpoint
 - diffusers: Diffusion pipeline by Hugging Face
 - mlmodelc: Apple's Core ML models which run on its Neural Engine
-
-## Overview
-We will go from `ckpt` -> `diffusers` -> `mlmodelc`
 
 ## Steps
 
