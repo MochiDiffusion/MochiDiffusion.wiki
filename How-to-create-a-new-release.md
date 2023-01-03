@@ -2,9 +2,9 @@ This is really for me to remember what I need to do but feel free to read up on 
 
 ### Build & Notarize
 1. Create Archive from XCode
-  1. Product > Archive
-  2. Distribute App > Developer ID
-  3. After Notarization completes, export app
+   1. Product > Archive
+   2. Distribute App > Developer ID > Upload to Apple
+   3. After app is code signed & notarized, export app
 2. Create dmg: `create-dmg "./Mochi Diffusion.app"`
 3. Notarize dmg: `xcrun notarytool submit "./Mochi Diffusion.dmg" --keychain-profile "AC_PASSWORD" --wait`
 
