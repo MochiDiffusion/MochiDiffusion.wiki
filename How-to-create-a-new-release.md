@@ -10,6 +10,6 @@ This is really for me to remember what I need to do but feel free to read up on 
 
 ### Publish Update
 1. Create release on GitHub
-2. Retrieve release `published_at` date from `https://api.github.com/repos/godly-devotion/mochi-diffusion/releases`
+2. Retrieve release `published_at` date from [here](https://api.github.com/repos/godly-devotion/mochi-diffusion/releases)
 3. Cryptographically sign update: `./bin/sign_update "./Mochi Diffusion.dmg"`
 4. Update `appcast.xml` with date and signature info
