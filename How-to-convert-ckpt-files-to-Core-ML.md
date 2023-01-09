@@ -3,6 +3,8 @@ We will go from `ckpt` -> `diffusers` -> `mlmodelc`
 
 When using the converted Core ML model with `DPM-Solver++` scheduler, lower steps (10-20) work significantly better.
 
+If you think some type of weird caching is going on from previous conversions, rebooting your Mac will usually help (I've experienced this).
+
 ## Definitions
 - ckpt: PyTorch Model Checkpoint
 - diffusers: Diffusion pipeline by Hugging Face
