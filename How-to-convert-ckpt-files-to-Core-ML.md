@@ -26,7 +26,7 @@ When using the converted Core ML model with `DPM-Solver++` scheduler, lower step
 ### Convert `diffusers` -> `mlmodelc`
 1. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --chunk-unet --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
    1. By default models will generate images as 512x512 if the script is run as is. To export as 512x768 do the following:
-   1. Find and replace all instances of the lines where `sample_size` is located at and put `96` for height and `64` for width (or divide the size you want by `8`, example `768/8=96`)
+   1. Find and replace all instances of the lines where `sample_size` is located at and put `96` for height and `64` for width (or divide the size you want by `8`, example `768/8=96`. Just remember that the image size must be divisible by 64)
    1. Find and replace the line `default="ALL"` with `default="CPU_AND_GPU"` (found close to the end of the file)
    1. You must also use `--attention-implementation ORIGINAL`. You also wont need to add the `--chunk-unet` flag
 2. The files you want are under the `Resources` folder, everything else you can discard
