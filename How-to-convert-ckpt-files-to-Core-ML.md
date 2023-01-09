@@ -21,8 +21,12 @@ When using the converted Core ML model with `DPM-Solver++` scheduler, lower step
 
 ### Convert `ckpt` -> `diffusers`
 1. Download [this](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) Python script
+   1. By default images will export as 512x512 if the script is run as is. To export as 512x768 do the following:
+   1. Find and replace all instances of the lines where `sample_size` is located at and put `96` for height and `64` for width (or divide the size you want by `8`, example `768/8=96`)
+   1. Find and replace the line `default="ALL"` with `default="CPU_AND_GPU"` (found close to the end of the file)
 1. `python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ./CHECKPOINT_FILE.ckpt --device cpu --extract_ema --dump_path ./diffusers_model`
 
 ### Convert `diffusers` -> `mlmodelc`
 1. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --chunk-unet --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
-2. The files you want are under the `Resources` folder, everything else you can discard.
+   1. If you customized the image size by modifying the `convert_original_stable_diffusion_to_diffusers.py`, you must use `--attention-implementation ORIGINAL`. You also wont need to add the `--chunk-unet` flag
+2. The files you want are under the `Resources` folder, everything else you can discard
