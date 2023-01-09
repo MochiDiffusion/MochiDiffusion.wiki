@@ -25,3 +25,4 @@ When using the converted Core ML model with `DPM-Solver++` scheduler, lower step
 
 ### Convert `diffusers` -> `mlmodelc`
 1. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --chunk-unet --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
+2. The files you want are under the `Resources` folder, everything else you can discard.
