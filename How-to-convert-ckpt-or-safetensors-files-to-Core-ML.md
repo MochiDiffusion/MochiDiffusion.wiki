@@ -1,7 +1,6 @@
 ## Overview
-Depending of your input file, we will go from 
+Depending of your model input file, we will have 2 possibilities for conversions:
 * `ckpt` -> `diffusers` -> `mlmodelc` 
-or from 
 * `safetensor` -> `ckpt` -> `diffusers` -> `mlmodelc`
 
 When using the converted Core ML model with `DPM-Solver++` scheduler, lower steps (10-20) work significantly better.
