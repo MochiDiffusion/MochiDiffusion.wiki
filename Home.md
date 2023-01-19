@@ -1,6 +1,6 @@
-Welcome to the Mochi Diffusion wiki!
+### Welcome to the Mochi Diffusion wiki!
 
-This wiki is available for all in the community to add or edit. Feel free to add or edit an existing page with new information that would benefit everyone.
+This wiki is available for all in the community to contribute information that would benefit everyone.
 
 **Core ML Models**
 
