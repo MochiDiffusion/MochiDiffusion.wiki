@@ -36,7 +36,8 @@ An interface will launch, and you will be able to convert your `safetensor` file
 3. On line 8, in the `replace_vae.py` file, just change the name of the default .ckpt file with the file you just added
 4. On line 11, Add a `vae` mention to differentiate your future embedded file, like `my-model-vae.ckpt` for example
 5. Save your file and close it.
-6. Go to Terminal and launch the script : `python replace_vae.py`
+6. If you don't have it already on your Mac, download the [default stable diffusion vae](https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.ckpt) and place it in this folder.
+7. Go to Terminal and launch the script : `python replace_vae.py`
 
 ### Convert `ckpt` -> `diffusers`
 1. Download [this](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) Python script
