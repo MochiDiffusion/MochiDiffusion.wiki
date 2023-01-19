@@ -21,9 +21,26 @@ If you think some type of weird caching is going on from previous conversions, r
 1. `pip install -e .`
 1. `pip install omegaconf`
 
+### Optional : initially convert a `safetensor` file, prior to `ckpt` conversion :
+1. `git clone https://github.com/diStyApps/Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI.git`
+2. `cd Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI`
+3. `conda env create -f conda.yaml`
+4. `conda activate st_gui`
+5. `python run_app_gui.py`
+
+An interface will launch, and you will be able to convert your `safetensor` file to `ckpt`. The other way is possible too, FYI.
+
+### Optional but strongly recommended : Add the default VAE to your fresh `ckpt` file
+1. Download [this script](https://gist.github.com/saftle/c5e222c6231e7b19f01bb93ac9fcc191/raw/961d49481f472159c0696d929b10647b2c0cc158/replace_vae.py)
+2. Put your `ckpt` file in this script folder
+3. On line 8, in the `replace_vae.py` file, just change the name of the default .ckpt file with the file you just added
+4. On line 11, Add a `vae` mention to differentiate your future embedded file, like `my-model-vae.ckpt` for example
+5. Save your file and close it.
+6. Go to Terminal and launch the script : `python replace_vae.py`
+
 ### Convert `ckpt` -> `diffusers`
 1. Download [this](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) Python script
-1. `python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ./CHECKPOINT_FILE.ckpt --device cpu --extract_ema --dump_path ./diffusers_model`
+2. `python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ./CHECKPOINT_FILE.ckpt --device cpu --extract_ema --dump_path ./diffusers_model`
 
 ### Convert `diffusers` -> `mlmodelc`
 1. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
