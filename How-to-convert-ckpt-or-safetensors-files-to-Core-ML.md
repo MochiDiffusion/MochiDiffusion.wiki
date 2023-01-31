@@ -67,7 +67,8 @@ If you're doing this right after the previous step, ignore points 1 and 2.
 1. Activate the conda coreml_stable_diffusion environment via `conda activate coreml_stable_diffusion`
 2. Navigate to the folder where the script is located via `cd /YOUR_PATH` (you can also type `cd ` and then drag the folder into Terminal)
 3. `python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --convert-text-encoder --convert-vae-decoder --model-version "./diffusers_model" --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o "./MODEL-NAME_split-einsum_compiled"`
-   1. By default models will generate images as 512x512 if the script is run as is. To export as 512x768 do the following:
+   1. If you get the error `xcrun: error: unable to find utility "coremlcompiler", not a developer tool or in PATH`, and you are sure both Xcode and Xcode Command Line Tools are installed, open Xcode and go to `Settings...` → `Locations`, then click on the `Command Line Tools` drop down menu and reselect it
+   2. By default models will generate images as 512x512 if the script is run as is. To export as 512x768 do the following:
       1. Find and replace all instances of the lines where `sample_size` is located at and put `96` for height and `64` for width (or divide the size you want by `8`, for example: `768/8=96`. Just remember that the image size must be divisible by 64)
       2. Find and replace the line `default="ALL"` with `default="CPU_AND_GPU"` (found close to the end of the file)
       3. You must also use `--attention-implementation ORIGINAL`. You also wont need to add the `--chunk-unet` flag
