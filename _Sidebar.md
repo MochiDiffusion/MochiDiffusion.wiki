@@ -8,6 +8,6 @@
 
 [[How localization is setup]]
 
-**Frequently Asked Questions
+**Frequently Asked Questions**
 
 [[Frequently Asked Questions]]
