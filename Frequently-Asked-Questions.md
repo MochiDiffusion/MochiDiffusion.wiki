@@ -2,7 +2,7 @@
 1. [Where can I find pre-compiled Core ML models?](#where-can-i-find-pre-compiled-core-ml-models)
 1. [How do I convert a model to Core ML?](#how-do-i-convert-a-model-to-core-ml)
 1. [I get some warnings while converting. Is this normal?](#i-get-some-warnings-while-converting-is-this-normal)
-1. [Zsh killed python — should I call the police?](#zsh-killed-python-should-i-call-the-police)
+1. [Zsh killed python — should I call the police?](#zsh-killed-python--should-i-call-the-police)
 1. [How can I set a custom resolution?](#how-can-i-set-a-custom-resolution)
 1. [Will image-to-image be implemented?](#will-image-to-image-be-implemented)
 1. [Can I use a custom upscaler?](#can-i-use-a-custom-upscaler)
