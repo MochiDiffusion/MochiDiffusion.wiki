@@ -10,3 +10,7 @@ This wiki is available for all in the community to contribute information that w
 
 - [[How to create a new release]]
 - [[How localization is setup]]
+
+**Frequently Asked Questions**
+
+- [[Frequently Asked Questions]]
