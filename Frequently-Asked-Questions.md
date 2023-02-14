@@ -19,7 +19,7 @@ It is a PyTorch-trained model (`saftetensors`, `ckpt`, etc.) converted to an App
 It runs way smoother, faster, and more efficiently than PyTorch models on silicon Macs since it can take full advantage of internal hardware dedicated exclusively to ML.
 
 There are two types of Core ML models:
-- `split-einsum` — provides a good balance between speed and low memory usage. It can be used with the `CPU + Neural Engine`, `CPU & GPU`, or `All` (all combined) option
+- `split-einsum` — provides a good balance between speed and low memory usage. It can be used with the `CPU + Neural Engine`, `CPU & GPU`, and `All` option
 - `original` — faster on M1 Pro, Max, and higher, but will use more memory. It can only be used with the `CPU & GPU` option
 
 [↑ Back to top](#top)
