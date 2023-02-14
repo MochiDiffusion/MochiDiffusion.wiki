@@ -40,19 +40,23 @@ All of this is thoroughly explained in the wiki section [How to convert ckpt or 
 
 If you get any of these:
 
-```bash
+```
+TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+```
+
+```zsh
 WARNING:__main__:Casted the `beta`(value=0.0) argument of `baddbmm` op from int32 to float32 dtype for conversion!
 ```
 
-```bash
+```zsh
 WARNING:coremltools:Tuple detected at graph output. This will be flattened in the converted model.
 ```
 
-```bash
+```zsh
 WARNING:coremltools:Saving value type of int64 into a builtin type of int32, might lose precision!
 ```
 
-```bash
+```zsh
 WARNING:coremltools:Tuple detected at graph output. This will be flattened in the converted model.
 ```
 
