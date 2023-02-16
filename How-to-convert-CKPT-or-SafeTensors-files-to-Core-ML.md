@@ -20,9 +20,9 @@ All the code listed here is intended to be run via the Terminal app.
 
 # Requirements
 
+- Homebrew: run `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`, and remember to follow the instructions under "Next steps"
+- Wget: after installing Homebrew, run `brew install wget`
 - [Xcode](https://developer.apple.com/download/all/?q=Xcode)
-- [Homebrew](https://brew.sh/): run `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` and remember to follow the instructions under "Next steps"
-- [Wget](https://www.gnu.org/software/wget/): after installing Homebrew, run `brew install wget`
 
 # Steps
 
