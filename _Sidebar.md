@@ -1,6 +1,6 @@
 **Core ML Models**
 
-[[How to convert ckpt or safetensors files to Core ML]]
+[[How to convert CKPT or SafeTensors files to Core ML]]
 
 **Mochi Diffusion Architecture**
 
