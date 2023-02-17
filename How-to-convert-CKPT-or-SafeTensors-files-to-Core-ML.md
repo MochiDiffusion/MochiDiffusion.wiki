@@ -86,7 +86,7 @@ This process takes ~15-20min to complete.
 If you're doing this right after the previous step, ignore points 1 and 2.
 
 1. Activate the conda environment via `conda activate coreml_stable_diffusion`
-1. Navigate to the folder where the script is located via `cd /YOUR-PATH` (you can also type `cd ` and then drag the folder into the Terminal app)
+1. Navigate to the folder where the `diffusers` folder is located via `cd /YOUR-PATH` (you can also type `cd ` and then drag the folder into the Terminal app)
 1. Now you can convert either to `SPLIT_EINSUM` (compatible with all compute units) or `ORIGINAL` (only compatible with CPU & GPU):
       1. For `SPLIT_EINSUM` run `python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version "./diffusers" --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o "./model_split-einsum"`
       1. For `ORIGINAL` run `python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version "./diffusers" --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o "./model_original"`
