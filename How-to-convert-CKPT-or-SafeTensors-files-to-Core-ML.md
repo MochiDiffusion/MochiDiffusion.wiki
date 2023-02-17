@@ -53,7 +53,7 @@ If you get the error `ResolvePackageNotFound: - Python=3.7`, run `python --versi
 
 ## Optional: add a custom VAE
 
-If your VAE is in BIN format, convert the CKPT file to Diffusers as shown in [Convert CKPT → Diffusers](https://github.com/godly-devotion/MochiDiffusion/wiki/How-to-convert-ckpt-or-safetensors-files-to-Core-ML/_edit#convert-ckpt--diffusers-takes-1-minute), rename your VAE to `diffusion_pytorch_model.bin`, and then replace the existing VAE in the `diffusers/vae` folder before converting to MLMODELC.
+If your VAE is in BIN format, convert the CKPT file to Diffusers as shown in [Convert CKPT → Diffusers](https://github.com/godly-devotion/MochiDiffusion/wiki/How-to-convert-ckpt-or-safetensors-files-to-Core-ML/_edit#convert-ckpt--diffusers-takes-1-minute), be sure that the name of your VAE is `diffusion_pytorch_model.bin` (if not, rename it), and then replace the existing VAE in the `diffusers/vae` folder before converting to MLMODELC.
 
 If your VAE is in PT or CKPT format, do the following:
 1. Download [this script](https://gist.github.com/saftle/c5e222c6231e7b19f01bb93ac9fcc191/raw/961d49481f472159c0696d929b10647b2c0cc158/replace_vae.py)
