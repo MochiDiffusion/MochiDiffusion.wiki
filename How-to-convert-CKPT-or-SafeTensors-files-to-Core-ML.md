@@ -49,7 +49,7 @@ As an input, you may have a SafeTensors file instead of a CKPT one. Here's how t
 
 An interface will launch, and you will be able to convert your SafeTensors file to CKPT. The other way is possible too. It's super quick and only takes a few seconds.
 
-If you get the error `python3.7: command not found`, run `python --version` and change the python version to your current one in the `Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI/conda.yaml` file.
+If you get the error `ResolvePackageNotFound: - Python=3.7`, run `python --version` and change the python version to your current one in the `Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI/conda.yaml` file.
 
 ## Optional: add a custom VAE
 
