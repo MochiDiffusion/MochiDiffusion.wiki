@@ -58,10 +58,10 @@ If your VAE is in BIN format, convert the CKPT file to Diffusers as shown in [Co
 If your VAE is in PT or CKPT format, do the following:
 1. Download [this script](https://gist.github.com/saftle/c5e222c6231e7b19f01bb93ac9fcc191/raw/961d49481f472159c0696d929b10647b2c0cc158/replace_vae.py)
 1. Put your CKPT file in the same folder as the script
+1. Download the [default Stable Diffusion VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.ckpt) or your preferred one, and place it in the same folder as the script and the CKPT file
 1. On line 8, in the `replace_vae.py` file, change the name of the default CKPT file with the file you just added
 1. On line 11, add a `VAE` mention differentiating your future embedded file, for example: `MODEL-NAME-VAE.ckpt`
 1. Save the file and close it
-1. Download the [default Stable Diffusion VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.ckpt) or your preferred one, and place it in the same folder of the script
 1. Activate the conda environment via `conda activate coreml_stable_diffusion`
 1. Navigate to the folder where the script is located via `cd /YOUR-PATH` (you can also type `cd ` and then drag the folder into Terminal), and launch the script with `python replace_vae.py`
 1. A new CKPT file with the VAE embedded will be generated
