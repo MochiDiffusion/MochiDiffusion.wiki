@@ -100,7 +100,7 @@ If you get the error `xcrun: error: unable to find utility "coremlcompiler", not
 
 # Resources
 
-If you don't feel like typing every command line when doing a conversion, you can download [this ZIP file](https://github.com/godly-devotion/MochiDiffusion/files/10742936/CKPT-to-CoreML-scripts.zip) containing all the following Shell Script files:
+If you don't feel like typing every command line when doing a conversion, you can download [this ZIP file](https://github.com/godly-devotion/MochiDiffusion/files/10809111/CKPT-to-CoreML-scripts.zip) containing all the following Shell Script files:
 - convert_to_all: convert CKPT → Diffusers; Diffusers → `ORIGINAL`, `ORIGINAL` 512x768, `ORIGINAL` 768x512, and `SPLIT_EINSUM`
 - convert_to_diffusers: convert CKPT → Diffusers only
 - convert_to_original: convert Diffusers → `ORIGINAL` only
