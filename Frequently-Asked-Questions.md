@@ -134,7 +134,7 @@ We have made a [Discord server](https://discord.gg/x2kartzxGv) for that!
 Before proposing new ideas, be sure that any of those aren't already cooking:
 
 - Improved search capabilities
-- Images auto-save (including gallery history when quitting)
+- Importing models directly via app
 - Gallery multiselection via mouse
 - Custom upscaler option
 - Image-to-image
