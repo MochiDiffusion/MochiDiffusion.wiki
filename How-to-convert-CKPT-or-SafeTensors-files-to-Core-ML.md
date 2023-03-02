@@ -100,13 +100,13 @@ If you get the error `xcrun: error: unable to find utility "coremlcompiler", not
 
 # Resources
 
-If you don't feel like typing every command line when doing a conversion, you can download [this ZIP file](https://github.com/godly-devotion/MochiDiffusion/files/10809111/CKPT-to-CoreML-scripts.zip) containing all the following Shell Script files:
-- convert_to_all: convert CKPT → Diffusers; Diffusers → `ORIGINAL`, `ORIGINAL_512x768`, `ORIGINAL_768x512`, and `SPLIT_EINSUM`
-- convert_to_diffusers: convert CKPT → Diffusers only
-- convert_to_original: convert Diffusers → `ORIGINAL` only
-- convert_to_original_512x768: convert Diffusers → `ORIGINAL_512x768` only
-- convert_to_original_768x512: convert Diffusers → `ORIGINAL_768x512` only
-- convert_to_split-einsum: convert Diffusers → `SPLIT_EINSUM` only
+If you don't feel like typing every command line when doing a conversion, you can download [these Shell Script files](https://github.com/Zabriskije/CoreML-scripts/tree/main/scripts):
+- convert_to_all: converts CKPT → Diffusers; Diffusers → `ORIGINAL`, `ORIGINAL_512x768`, `ORIGINAL_768x512`, and `SPLIT_EINSUM`
+- convert_to_diffusers: converts CKPT → Diffusers only
+- convert_to_original: converts Diffusers → `ORIGINAL` only
+- convert_to_original_512x768: converts Diffusers → `ORIGINAL_512x768` only
+- convert_to_original_768x512: converts Diffusers → `ORIGINAL_768x512` only
+- convert_to_split-einsum: converts Diffusers → `SPLIT_EINSUM` only
 
-Before running the scripts, open them with a code editor (TextEdit works too) since there is some folder path that needs to be specified. They are full of comments to guide you throughout the whole process.\
-To open them with the Terminal App, right-click on one of the files → "Get Info" → "Open with" → select the Terminal app, and click on "Change All". You can also open the Terminal app and drag the script into its window, then press Enter.
+Before running the scripts, open them with a code editor since there is some folder path that needs to be specified. They are full of comments to guide you throughout the whole process.\
+To always open them with the Terminal App, right-click on one of the files → "Get Info" → "Open with" → select the Terminal app, and click on "Change All". You can also open the Terminal app and drag the script into its window, then press Enter.
