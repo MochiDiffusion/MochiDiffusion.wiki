@@ -4,7 +4,6 @@
 1. [I get some warnings while converting. Is this normal?](#i-get-some-warnings-while-converting-is-this-normal)
 1. [Zsh killed python — should I call the police?](#zsh-killed-python--should-i-call-the-police)
 1. [How can I set a custom resolution?](#how-can-i-set-a-custom-resolution)
-1. [Will image-to-image be implemented?](#will-image-to-image-be-implemented)
 1. [Can I use a custom upscaler?](#can-i-use-a-custom-upscaler)
 2. [What is DPM-Solver++ and PNDM?](#what-is-dpm-solver-and-pndm)
 1. [Why are the steps capped at 50?](#why-are-the-steps-capped-at-50)
@@ -86,12 +85,6 @@ As of now, custom resolution via software is not supported by Core ML models. Yo
 
 [↑ Back to top](#top)
 
-## Will image-to-image be implemented?
-
-Apple just briefly [released an update](https://github.com/apple/ml-stable-diffusion/releases/tag/0.2.0) for image-to-image, so we will be adding it to Mochi Diffusion soon.
-
-[↑ Back to top](#top)
-
 ## Can I use a custom upscaler?
 
 We have already implemented RealESRGAN in the app, but we're planning to add a custom upscaler option soon.
@@ -137,7 +130,6 @@ Before proposing new ideas, be sure that any of those aren't already cooking:
 - Importing models directly via app
 - Gallery multiselection via mouse
 - Custom upscaler option
-- Image-to-image
 
 For bugs: search if they have already been pointed out in the [issues on GitHub](https://github.com/godly-devotion/MochiDiffusion/issues). If not, feel free to open a new one.
 
