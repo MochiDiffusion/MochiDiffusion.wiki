@@ -1,3 +1,16 @@
+# Table of Contents
+
+1. [Overview](#overview)
+1. [Definitions](#definitions)
+1. [Requirements](#requirements)
+1. [Steps](#steps)
+    - [Prepare Conda environment](#prepare-conda-environment)
+    - [Optional: initially convert a SafeTensors file prior to CKPT conversion](#optional-initially-convert-a-safetensors-file-prior-to-ckpt-conversion)
+    - [Optional: add a custom VAE](#optional-add-a-custom-vae)
+    - [Convert CKPT → Diffusers](#convert-ckpt--diffusers)
+    - [Convert Diffusers → MLMODELC](#convert-diffusers--mlmodelc)
+1. [Resources](#resources)
+
 # Overview
 
 Depending on your model input file, we will have two possibilities for conversions:
@@ -10,6 +23,8 @@ If you think some type of weird caching is going on from previous conversions, r
 
 All the code listed here is intended to be run via the Terminal app.
 
+[↑ Back to top](#top)
+
 # Definitions
 
 - CKPT: PyTorch Lightning Checkpoint
@@ -18,11 +33,15 @@ All the code listed here is intended to be run via the Terminal app.
 - SafeTensors: safe file, a virus-free variant of PyTorch Lightning Checkpoint
 - VAE: variational autoencoder
 
+[↑ Back to top](#top)
+
 # Requirements
 
 - Homebrew: run `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`, and remember to follow the instructions under "Next steps"
 - Wget: after installing Homebrew, run `brew install wget`
 - [Xcode](https://developer.apple.com/download/all/?q=Xcode)
+
+[↑ Back to top](#top)
 
 # Steps
 
@@ -36,7 +55,11 @@ All the code listed here is intended to be run via the Terminal app.
 1. `pip install -e .`
 1. `pip install omegaconf`
 
+### Troubleshooting
+
 If you get the error "This package is incompatible with this version of macOS" while installing Miniconda: after the Software Licence Agreement, click on "Change Install Location..." and select "Install for me only".
+
+[↑ Back to top](#top)
 
 ## Optional: initially convert a SafeTensors file prior to CKPT conversion
 
@@ -49,7 +72,11 @@ As an input, you may have a SafeTensors file instead of a CKPT one. Here's how t
 
 An interface will launch, and you will be able to convert your SafeTensors file to CKPT. The other way is possible too. It's super quick and only takes a few seconds.
 
-If you get the error `ResolvePackageNotFound: - Python=3.7`, run `python --version` and change the python version to your current one in the `Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI/conda.yaml` file.
+### Troubleshooting
+
+- `ResolvePackageNotFound: - Python=3.7`: run `python --version` and change the python version to your current one in the `Safe-and-Stable-Ckpt2Safetensors-Conversion-Tool-GUI/conda.yaml` file
+
+[↑ Back to top](#top)
 
 ## Optional: add a custom VAE
 
@@ -66,6 +93,8 @@ If your VAE is in PT or CKPT format, do the following:
 1. Navigate to the folder where the script is located via `cd /YOUR-PATH` (you can also type `cd ` and then drag the folder into Terminal), and launch the script with `python replace_vae.py`
 1. A new CKPT file with the VAE embedded will be generated
 
+[↑ Back to top](#top)
+
 ## Convert CKPT → Diffusers
 
 This process takes ~1min to complete.
@@ -77,7 +106,11 @@ This process takes ~1min to complete.
 1. `python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path "./model.ckpt" --device cpu --extract_ema --dump_path "./diffusers"`
       1. Change `model.ckpt` of the above command with your model name, or rename your file to "model.ckpt"
 
-If you get the error `ModuleNotFoundError: No module named 'pytorch_lightning'`: while the conda `coreml_stable_diffusion` environment is active, run `pip install pytorch_lightning`.
+### Troubleshooting
+
+- `ModuleNotFoundError: No module named 'pytorch_lightning'`: while the conda `coreml_stable_diffusion` environment is active, run `pip install pytorch_lightning`
+
+[↑ Back to top](#top)
 
 ## Convert Diffusers → MLMODELC
 
@@ -94,9 +127,38 @@ If you're doing this right after the previous step, ignore points 1 and 2.
       1. You can have the output folder named as your model name by changing `model` in the previous commands (e.g. `"./MODEL-NAME_original"`)
 1. The needed files will be created in the `Resources` folder. Everything else can be discarded
 
+### Important Note
 As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32GPU, and 1024x1024 models just can't be run ([MPSNDArray Error: product of dimension sizes > 2**31](https://pullanswer.com/questions/mps-mpsndarray-error-product-of-dimension-sizes-2-31)).
 
-If you get the error `xcrun: error: unable to find utility "coremlcompiler", not a developer tool or in PATH`, and you are sure both Xcode and Xcode Command Line Tools are installed, open Xcode and go to "Settings..." → "Locations", then click on the "Command Line Tools" drop-down menu and reselect the Command Line Tools version.
+### Troubleshooting
+
+- `xcrun: error: unable to find utility "coremlcompiler", not a developer tool or in PATH`: open Xcode and go to "Settings..." → "Locations", then click on the "Command Line Tools" drop-down menu and reselect the Command Line Tools version
+- `zsh: killed python`: your Mac has run out of memory. Close some memory-hungry applications you may have opened and do the process again. Still not working? Reboot. If it still fails multiple times in a row, try executing the conversion commands one by one, like this:
+    ```bash
+    python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-encoder -o <output-mlpackages-directory> && \
+    python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder -o <output-mlpackages-directory> && \
+    python -m python_coreml_stable_diffusion.torch2coreml --convert-unet -o <output-mlpackages-directory> && \
+    python -m python_coreml_stable_diffusion.torch2coreml --convert-text-encoder -o <output-mlpackages-directory> && \
+    python -m python_coreml_stable_diffusion.torch2coreml --convert-safety-checker -o <output-mlpackages-directory> &&
+    ```
+- If you get any of these warning while converting, you're fine.
+    ```
+    TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    ```
+    ```bash
+    WARNING:__main__:Casted the `beta`(value=0.0) argument of `baddbmm` op from int32 to float32 dtype for conversion!
+    ```
+    ```bash
+    WARNING:coremltools:Tuple detected at graph output. This will be flattened in the converted model.
+    ```
+    ```bash
+    WARNING:coremltools:Saving value type of int64 into a builtin type of int32, might lose precision!
+    ```
+    ```bash
+    WARNING:coremltools:Tuple detected at graph output. This will be flattened in the converted model.
+    ```
+
+[↑ Back to top](#top)
 
 # Resources
 
@@ -110,3 +172,5 @@ If you don't feel like typing every command line when doing a conversion, you ca
 
 Before running the scripts, open them with a code editor since there is some folder path that needs to be specified. They are full of comments to guide you throughout the whole process.\
 To always open them with the Terminal App, right-click on one of the files → "Get Info" → "Open with" → select the Terminal app, and click on "Change All". You can also open the Terminal app and drag the script into its window, then press Enter.
+
+[↑ Back to top](#top)
