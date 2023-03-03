@@ -7,7 +7,3 @@
 [[How to create a new release]]
 
 [[How localization is setup]]
-
-**Frequently Asked Questions**
-
-[[Frequently Asked Questions]]
