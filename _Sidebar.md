@@ -1,9 +1,9 @@
-**Core ML Models**
+**Core ML**
 
-[[How to convert CKPT or SafeTensors files to Core ML]]
+- [[How to convert Stable Diffusion models to Core ML]]
+- [[How to replace and embed custom VAEs]]
 
 **Mochi Diffusion Architecture**
 
-[[How to create a new release]]
-
-[[How localization is setup]]
+- [[How to create a new release]]
+- [[How localization is setup]]
