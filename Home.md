@@ -1,10 +1,11 @@
-### Welcome to the Mochi Diffusion wiki!
+### Welcome to the Mochi Diffusion wiki
 
-This Wiki is available for all in the community to contribute information that would benefit everyone.
+This wiki is available for all in the community to contribute information that would benefit everyone.
 
-**Core ML Models**
+**Core ML**
 
-- [[How to convert CKPT or SafeTensors files to Core ML]]
+- [[How to convert Stable Diffusion models to Core ML]]
+- [[How to replace and embed custom VAEs]]
 
 **Mochi Diffusion Architecture**
 
