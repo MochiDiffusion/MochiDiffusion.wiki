@@ -173,10 +173,10 @@ As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x5
 # Resources
 
 ### Scripts
-- [SD to Core ML](https://github.com/Zabriskije/SD-to-CoreML) by @Zabriskije
-- [CoreML model conversion script(s)](https://github.com/MDMAchine/coreml-model-conversion-script) by @MDMAchine
+- [SD to Core ML](https://github.com/Zabriskije/SD-to-CoreML) by Zabriskije
+- [CoreML model conversion script(s)](https://github.com/MDMAchine/coreml-model-conversion-script) by MDMAchine
 
 ### VAEs
-- [Core ML VAEs](https://github.com/Zabriskije/CoreML-VAEs) by @Zabriskije
+- [Core ML VAEs](https://github.com/Zabriskije/CoreML-VAEs) (also on [Hugging Face](https://huggingface.co/Zabriskije/CoreML-VAEs)) by Zabriskije
 
 [↑ Back to top](#top)
