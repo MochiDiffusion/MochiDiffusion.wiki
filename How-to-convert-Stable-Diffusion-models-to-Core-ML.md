@@ -123,7 +123,7 @@ If you're doing this right after the previous step, ignore points 1 and 2.
 
 ### Important Note
 
-As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32 GPU, and 1024x1024 models just can't be run ([MPSNDArray Error: product of dimension sizes > 2**31](https://pullanswer.com/questions/mps-mpsndarray-error-product-of-dimension-sizes-2-31)).
+As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32 GPU, and 1024x1024 models just can't be run ([[MPS] MPSNDArray error: product of dimension sizes > 2**31](https://github.com/pytorch/pytorch/issues/84039)).
 
 [↑ Back to top](#top)
 
