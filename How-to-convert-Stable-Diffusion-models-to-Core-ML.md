@@ -1,6 +1,6 @@
 # Overview
 
-Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. To obtain an MLMODELC file, we need to first convert the original Stable Diffusion model (CKPT or SafeTensors) to Diffusers, and then convert the Diffusers to MLMODELC.
+Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. To obtain an MLMODELC file, you need to first convert the original Stable Diffusion model (CKPT or SafeTensors) to Diffusers, and then convert the Diffusers to MLMODELC.
 
 - [Requirements](#requirements)
 - [SD model → Diffusers](#sd-model--diffusers)
@@ -77,13 +77,13 @@ This process takes ~1min to complete.
    1. If your model is in CKPT format, run
    
       ```bash
-      python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path "./<MODEL-NAME>.ckpt" --device cpu --extract_ema --dump_path "./<MODEL-NAME>_diffusers"
+      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path <MODEL-NAME>.ckpt --device cpu --extract_ema --dump_path <MODEL-NAME>_diffusers
       ```
    
    1. If your model is in SafeTensors format, run
       
       ```bash
-      python ./convert_original_stable_diffusion_to_diffusers.py --checkpoint_path "./<MODEL-NAME>.safetensors" --from_safetensors --device cpu --extract_ema --dump_path "./<MODEL-NAME>_diffusers"
+      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path <MODEL-NAME>.safetensors --from_safetensors --device cpu --extract_ema --dump_path <MODEL-NAME>_diffusers
       ```
 
 [↑ Back to top](#top)
@@ -107,23 +107,28 @@ If you're doing this right after the previous step, ignore points 1 and 2.
    1. `SPLIT_EINSUM`, which is compatible with all compute units
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version "./<MODEL-NAME>_diffusers" --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o "./<MODEL-NAME>_split-einsum"`
+      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o <MODEL-NAME>_split-einsum`
       ```
    
    1. `ORIGINAL`, which is only compatible with `CPU & GPU`
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version "./<MODEL-NAME>_diffusers" --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o "./<MODEL-NAME>_original"
+      python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original
       ```
       
-      1. When converting to `ORIGINAL` it's possible to modify the output size by adding the `--latent-w <SIZE> --latent-h <SIZE>` flags.\
-      To do that, divide the chosen size it by `8` (e.g. `768/8=96`). Note that the chosen image size must return a whole number when divided by `64`
+      1. Only when using the `ORIGINAL` implementation, it's possible to modify the output image size by adding the `--latent-w <SIZE>` and `--latent-h <SIZE>` flags. For example:
+         ```bash
+         python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original_512x768
+         ```
+         
+         The chosen image size must be divisible by `64`. Also, you have to specify it divided by `8` (e.g. `768/8=96`).\
+         In the example above, the model will always output images at a resolution of 512x768
    
-1. The needed files will be created in the `Resources` folder. Everything else can be discarded
+1. The needed files will be created under the `<MODEL-NAME>/Resources` folder. Everything else can be discarded
 
 ### Important Note
 
-As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32 GPU, and 1024x1024 models just can't be run ([[MPS] MPSNDArray error: product of dimension sizes > 2**31](https://github.com/pytorch/pytorch/issues/84039)).
+As of today, `ORIGINAL` implementations with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32 GPU, and 1024x1024 models just can't be run ([MPSNDArray error: product of dimension sizes > 2**31](https://github.com/pytorch/pytorch/issues/84039)).
 
 [↑ Back to top](#top)
 
@@ -142,9 +147,9 @@ As of today, `ORIGINAL` versions with output sizes greater than 512x768 or 768x5
   pip install pytorch_lightning
   ```
   
-  Every time you see a similar message, you can solve it by installing what is requested via `pip install <name>`
+  Every time you see a similar message, you can solve it by installing what is requested via `pip install <NAME>`
   
-- `zsh: killed python`: your Mac has run out of memory. Close some memory-hungry applications you may have open and do the process again. Still not working? Reboot. Still not working? Well, `split-einsum` conversions tend to be the more demanding, so while converting, I often close all the other apps and leave my MacBook melting alone
+- `zsh: killed python`: your Mac has run out of memory. Close some memory-hungry applications you may have open and do the process again. Still not working? Reboot. Still not working? Use `nice -n 10` before the command. Still not working? Well, `SPLIT_EINSUM` conversions tend to be the more demanding, so while converting, close all the other apps and leave your Mac melting alone
 
 #### Terminal warnings
 
