@@ -107,7 +107,7 @@ If you're doing this right after the previous step, ignore points 1 and 2.
    1. `SPLIT_EINSUM`, which is compatible with all compute units
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o <MODEL-NAME>_split-einsum`
+      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o <MODEL-NAME>_split-einsum
       ```
    
    1. `ORIGINAL`, which is only compatible with `CPU & GPU`
