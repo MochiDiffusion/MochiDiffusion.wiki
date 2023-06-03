@@ -1,1 +1,1 @@
-How to convert ckpt or safetensors files to Core ML ？
+Moved to [How to convert Stable Diffusion models to Core ML](https://github.com/godly-devotion/MochiDiffusion/wiki/How-to-convert-Stable-Diffusion-models-to-Core-ML)
