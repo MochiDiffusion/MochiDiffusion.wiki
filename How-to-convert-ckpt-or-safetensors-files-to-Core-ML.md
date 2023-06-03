@@ -1,1 +1,1 @@
-Moved to [How to convert Stable Diffusion models to Core ML](https://github.com/godly-devotion/MochiDiffusion/wiki/How-to-convert-Stable-Diffusion-models-to-Core-ML)
+# See [How to convert Stable Diffusion models to Core ML](https://github.com/godly-devotion/MochiDiffusion/wiki/How-to-convert-Stable-Diffusion-models-to-Core-ML)
