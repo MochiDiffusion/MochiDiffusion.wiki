@@ -1,6 +1,7 @@
 **Core ML**
 
 - [[How to convert Stable Diffusion models to Core ML]]
+- [[How to convert ControlNet models to Core ML]]
 - [[How to replace and embed custom VAEs]]
 
 **Mochi Diffusion Architecture**
