@@ -23,7 +23,19 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
    ```
    
 1. Download and install [Xcode](https://developer.apple.com/download/all/?q=Xcode)
-   
+
+1. Select Xcode as the active Command Line Tools provider.
+
+    There are two ways to achieve this.
+
+    1. In Terminal, run the following command:
+
+        ```bash
+        sudo xcode-select -s /Applications/Xcode.app
+        ```
+
+    1. Or open Xcode, go to the Xcode menu / Settings... / Locations and select your Xcode version in the "Command Line Tools" picker.
+
 1. Download and Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
    
 1. Once done, run the commands below according to their display order
