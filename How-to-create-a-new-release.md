@@ -7,6 +7,7 @@ This is really for me to remember what I need to do but feel free to read up on 
    3. After app is code signed & notarized, export app
 2. Create dmg: `create-dmg "./Mochi Diffusion.app"`
 3. Notarize dmg: `xcrun notarytool submit "./Mochi Diffusion.dmg" --keychain-profile "AC_PASSWORD" --wait`
+4. Stable ticket: `xcrun stapler staple "./Mochi Diffusion.dmg"`
 
 ### Publish Update
 1. Create release on GitHub
