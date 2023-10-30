@@ -1,4 +1,4 @@
-SDXL base models are handled the same as SD-1.5 base models.  Put them in the same place.  They show up in the same list of models.  They are all `ORIGINAL` type for `CPUandGPU`.
+SDXL base models are handled the same as SD-1.5 base models.  Put them in the same place.  They show up in the same list of models.  They are all `ORIGINAL` type for `CPU & GPU`.
 
 Some of them may be `quantized/palletized`.  These are methods that reduce the `Unet` size by 50% to 70% at the expense of minor simplifications in the generated images as compared to a full size model.  SDXL models take a few minutes to load, and they run at maybe 1/10 the speed of a 1.5 model for each inference step.
 
