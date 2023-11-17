@@ -98,6 +98,8 @@ This process takes ~1min to complete.
       python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path <MODEL-NAME>.safetensors --from_safetensors --device cpu --extract_ema --dump_path <MODEL-NAME>_diffusers
       ```
 
+> Note: When exclusively converting SDXL 1.0 models, be sure to include the following flag: `--pipeline_class_name StableDiffusionXLPipeline`
+
 [↑ Back to top](#top)
 
 # Diffusers → MLMODELC
