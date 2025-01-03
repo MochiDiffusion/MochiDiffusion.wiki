@@ -101,6 +101,13 @@ This process takes ~1min to complete.
 ### Important Notes
 
 - When exclusively converting SDXL 1.0 models, be sure to include the following flag: `--pipeline_class_name StableDiffusionXLPipeline`
+- Starting with diffusers 0.29.0, there is a default `max_shard_size` of 10GB. If your model is large (SDXL, Pony, etc), the unet files will exceed this limit and it will split them. The next conversion step isn't able to handle this and it will error out. To get around this you can either...
+  - ... use diffusers 0.28.2 (`pip install diffusers==0.28.2`) if you don't need the functions/features of the newer versions.
+  - ... add the `--half` flag to the commands above if you can accept the loss in precision.
+  - ... or edit line 188 of the conversion script to increase the `max_shard_size`.
+    - ORIGINAL: `pipe.save_pretrained(args.dump_path, safe_serialization=args.to_safetensors)`
+    - UPDATED: `pipe.save_pretrained(args.dump_path, safe_serialization=args.to_safetensors, max_shard_size="15GB")`
+      - (15GB is just an example, use whatever size is appropriate for your task and hardware capabilities)
 
 [↑ Back to top](#top)
 
