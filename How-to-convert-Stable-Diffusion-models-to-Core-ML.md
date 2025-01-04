@@ -155,6 +155,7 @@ If you're doing this right after the previous step, ignore points 1 and 2.
 
 - When exclusively converting SDXL 1.0 models, be sure to include the following flag: `--xl-version`
 - As of today, `ORIGINAL` implementations with output sizes greater than 512x768 or 768x512, work slowly on lower-performance machines or do not work at all. 768x768 models had been tested with a time of ~1min/step with M1 (and some kernel panics), ~1s/step with M1 Max 32 GPU, and 1024x1024 models just can't be run ([MPSNDArray error: product of dimension sizes > 2**31](https://github.com/pytorch/pytorch/issues/84039)).
+  - The issue with 1024x1024 models is reported as resolved with the release of an API update with MacOS 15.0: ([MPSNDArray error: product of dimension sizes > 2**31](https://github.com/pytorch/pytorch/issues/84039#issuecomment-2555262441))
 
 [↑ Back to top](#top)
 
