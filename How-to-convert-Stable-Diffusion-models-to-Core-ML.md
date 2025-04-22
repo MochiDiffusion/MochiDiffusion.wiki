@@ -63,13 +63,22 @@ e.g. `MODEL_NAME=Inkpunk-Diffusion` if the model file is Inkpunk-Diffusion.safet
    1. If your model is in CKPT format, run
    
       ```bash
-      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ${MODEL_NAME}.ckpt --device cpu --extract_ema --dump_path ${MODEL_NAME}_diffusers
+       uv run python convert_original_stable_diffusion_to_diffusers.py \
+        --checkpoint_path ${MODEL_NAME}.ckpt \
+        --device cpu \
+        --extract_ema \
+        --dump_path ${MODEL_NAME}_diffusers
       ```
    
    1. If your model is in SafeTensors format, run
       
       ```bash
-      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ${MODEL_NAME}.safetensors --from_safetensors --device cpu --extract_ema --dump_path ${MODEL_NAME}_diffusers
+       uv run python convert_original_stable_diffusion_to_diffusers.py \
+        --checkpoint_path ${MODEL_NAME}.safetensors \
+        --from_safetensors \
+        --device cpu \
+        --extract_ema \
+        --dump_path ${MODEL_NAME}_diffusers
       ```
 
 ### Important Notes
@@ -95,22 +104,69 @@ Each conversion script actually runs twice to make 2 different types of one part
    1. `SPLIT_EINSUM`, which is compatible with all compute units
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o ${MODEL_NAME}_split-einsum && python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o ${MODEL_NAME}_split-einsum
+      uv run python -m python_coreml_stable_diffusion.torch2coreml \
+        --convert-vae-decoder \
+        --convert-vae-encoder \
+        --convert-unet \
+        --unet-support-controlnet \
+        --convert-text-encoder \
+        --model-version ${MODEL_NAME}_diffusers \
+        --bundle-resources-for-swift-cli \
+        --attention-implementation SPLIT_EINSUM \
+        -o ${MODEL_NAME}_split-einsum & \
+      uv run python -m python_coreml_stable_diffusion.torch2coreml \
+        --convert-unet \
+        --model-version ${MODEL_NAME}_diffusers \
+        --bundle-resources-for-swift-cli \
+        --attention-implementation SPLIT_EINSUM \
+        -o ${MODEL_NAME}_split-einsum
       ```
    
    1. `ORIGINAL`, which is only compatible with `CPU & GPU`
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original && python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original
+      uv run python -m python_coreml_stable_diffusion.torch2coreml \
+        --compute-unit CPU_AND_GPU \
+        --convert-vae-decoder \
+        --convert-vae-encoder \
+        --convert-unet \
+        --unet-support-controlnet \
+        --convert-text-encoder \
+        --model-version ${MODEL_NAME}_diffusers \
+        --bundle-resources-for-swift-cli \
+        --attention-implementation ORIGINAL -o ${MODEL_NAME}_original &&
+      uv run python -m python_coreml_stable_diffusion.torch2coreml \
+        --compute-unit CPU_AND_GPU \
+        --convert-unet \
+        --model-version ${MODEL_NAME}_diffusers \
+        --bundle-resources-for-swift-cli \
+        --attention-implementation ORIGINAL -o ${MODEL_NAME}_original
       ```
       
       1. Only when using the `ORIGINAL` implementation, it's possible to modify the output image size by adding the `--latent-w <SIZE>` and `--latent-h <SIZE>` flags. For example:
-         ```bash
-         python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768 && python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768
-         ```
+        ```bash
+        uv run python -m python_coreml_stable_diffusion.torch2coreml \
+          --latent-w 64 --latent-h 96 \
+          --compute-unit CPU_AND_GPU \
+          --convert-vae-decoder \
+          --convert-vae-encoder \
+          --convert-unet \
+          --unet-support-controlnet \
+          --convert-text-encoder \
+          --model-version ${MODEL_NAME}_diffusers \
+          --bundle-resources-for-swift-cli \
+          --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768 &&
+        uv run python -m python_coreml_stable_diffusion.torch2coreml \
+          --latent-w 64 --latent-h 96 \
+          --compute-unit CPU_AND_GPU \
+          --convert-unet \
+          --model-version ${MODEL_NAME}_diffusers \
+          --bundle-resources-for-swift-cli \
+          --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768
+        ```
          
-         The chosen image size must be divisible by `64`. Also, you have to specify it divided by `8` (e.g. `768/8=96`).\
-         In the example above, the model will always output images at a resolution of 512x768
+        The chosen image size must be divisible by `64`. Also, you have to specify it divided by `8` (e.g. `768/8=96`).\
+        In the example above, the model will always output images at a resolution of 512x768
    
 1. The needed files will be created under the `${MODEL_NAME}/Resources` folder. Everything else can be discarded
 
@@ -127,13 +183,6 @@ Each conversion script actually runs twice to make 2 different types of one part
 #### Terminal errors
 
 - `xcrun: error: unable to find utility "coremlcompiler", not a developer tool or in PATH`: open Xcode and go to "Settings..." → "Locations" then click on the "Command Line Tools" drop-down menu and reselect the Command Line Tools version
-- `ModuleNotFoundError: No module named 'pytorch_lightning'`: while the conda `coreml_stable_diffusion` environment is active, run
-  
-  ```bash
-  pip install pytorch_lightning
-  ```
-  
-  Every time you see a similar message, you can solve it by installing what is requested via `pip install <NAME>`
   
 - `zsh: killed python`: your Mac has run out of memory. Close some memory-hungry applications you may have open and do the process again. Still not working? Reboot. Still not working? Use `nice -n 10` before the command. Still not working? Well, `SPLIT_EINSUM` conversions tend to be the more demanding, so while converting, close all the other apps and leave your Mac melting alone
 
