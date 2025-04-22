@@ -34,7 +34,9 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
    
 1. Clone Mochi Diffusion repo
 
-`git clone https://github.com/MochiDiffusion/MochiDiffusion.git`
+```bash
+git clone https://github.com/MochiDiffusion/MochiDiffusion.git
+```
 
 1. Set up conversion environment
 
