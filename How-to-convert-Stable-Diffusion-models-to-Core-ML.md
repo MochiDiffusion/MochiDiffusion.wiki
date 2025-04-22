@@ -16,12 +16,6 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
    
-1. Install Wget
-   
-   ```bash
-   brew install wget
-   ```
-   
 1. Download and install [Xcode](https://developer.apple.com/download/all/?q=Xcode)
 
 1. Select Xcode as the active Command Line Tools provider.
@@ -36,39 +30,19 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
 
     1. Or open Xcode, go to the Xcode menu / Settings... / Locations and select your Xcode version in the "Command Line Tools" picker.
 
-1. Download and Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
+1. Download and Install [uv](https://docs.astral.sh/uv/)
    
-1. Once done, run the commands below according to their display order
-   
-   ```bash
-   git clone https://github.com/apple/ml-stable-diffusion.git
-   ```
-   
-   ```bash
-   conda create -n coreml_stable_diffusion python=3.8 -y
-   ```
-   
-   ```bash
-   conda activate coreml_stable_diffusion
-   ```
-   
-   ```bash
-   cd ml-stable-diffusion
-   ```
-   
-   ```bash
-   pip install -e .
-   ```
-   
-   ```bash
-   pip install omegaconf
-   ```
-   
-   ```bash
-   pip install safetensors
-   ```
-   
-1. Download [this Python script](https://github.com/huggingface/diffusers/raw/main/scripts/convert_original_stable_diffusion_to_diffusers.py) and place it in the same folder as the model
+1. Clone Mochi Diffusion repo
+
+`git clone https://github.com/MochiDiffusion/MochiDiffusion.git`
+
+1. Set up conversion environment
+
+```bash
+cd ./MochiDiffusion/conversion
+uv venv
+./download-script.sh
+```
 
 [↑ Back to top](#top)
 
@@ -76,33 +50,30 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
 
 This process takes ~1min to complete.
 
-1. Activate the Conda environment
-   
-   ```bash
-   conda activate coreml_stable_diffusion
-   ```
-   
-1. Navigate to the folder where the script is located via `cd /<YOUR-PATH>` (you can also type `cd ` and then drag the folder into the Terminal app)
+1. Move or copy the SD model to the `conversion/` folder
+
+1. Set the name of the model in a var before you run these next commands
+
+e.g. `MODEL_NAME=Inkpunk-Diffusion` if the model file is Inkpunk-Diffusion.safetensors
    
 1. Now you have two options:
    
    1. If your model is in CKPT format, run
    
       ```bash
-      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path <MODEL-NAME>.ckpt --device cpu --extract_ema --dump_path <MODEL-NAME>_diffusers
+      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ${MODEL_NAME}.ckpt --device cpu --extract_ema --dump_path ${MODEL_NAME}_diffusers
       ```
    
    1. If your model is in SafeTensors format, run
       
       ```bash
-      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path <MODEL-NAME>.safetensors --from_safetensors --device cpu --extract_ema --dump_path <MODEL-NAME>_diffusers
+      python convert_original_stable_diffusion_to_diffusers.py --checkpoint_path ${MODEL_NAME}.safetensors --from_safetensors --device cpu --extract_ema --dump_path ${MODEL_NAME}_diffusers
       ```
 
 ### Important Notes
 
 - When exclusively converting SDXL 1.0 models, be sure to include the following flag: `--pipeline_class_name StableDiffusionXLPipeline`
 - Starting with diffusers 0.29.0, there is a default `max_shard_size` of 10GB. If your model is large (SDXL, Pony, etc), the unet files will exceed this limit and it will split them. The next conversion step isn't able to handle this and it will error out. To get around this you can either...
-  - ... use diffusers 0.28.2 (`pip install diffusers==0.28.2`) if you don't need the functions/features of the newer versions.
   - ... add the `--half` flag to the commands above if you can accept the loss in precision.
   - ... or edit line 188 of the conversion script to increase the `max_shard_size`.
     - ORIGINAL: `pipe.save_pretrained(args.dump_path, safe_serialization=args.to_safetensors)`
@@ -116,40 +87,30 @@ This process takes ~1min to complete.
 This process takes ~25 minutes to complete.
 
 Each conversion script actually runs twice to make 2 different types of one particular component.  This enables the converted models to work with and without the ControlNet feature.
-
-If you're doing this right after the previous step, ignore points 1 and 2.
-
-1. Activate the Conda environment
-   
-   ```bash
-   conda activate coreml_stable_diffusion
-   ```
-   
-1. Navigate to the folder where the script is located via `cd /<YOUR-PATH>` (you can also type `cd ` and then drag the folder into the Terminal app)
    
 1. Now you have two options:
    
    1. `SPLIT_EINSUM`, which is compatible with all compute units
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o <MODEL-NAME>_split-einsum && python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o <MODEL-NAME>_split-einsum
+      python -m python_coreml_stable_diffusion.torch2coreml --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o ${MODEL_NAME}_split-einsum && python -m python_coreml_stable_diffusion.torch2coreml --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation SPLIT_EINSUM -o ${MODEL_NAME}_split-einsum
       ```
    
    1. `ORIGINAL`, which is only compatible with `CPU & GPU`
       
       ```bash
-      python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original && python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-unet --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original
+      python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original && python -m python_coreml_stable_diffusion.torch2coreml --compute-unit CPU_AND_GPU --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original
       ```
       
       1. Only when using the `ORIGINAL` implementation, it's possible to modify the output image size by adding the `--latent-w <SIZE>` and `--latent-h <SIZE>` flags. For example:
          ```bash
-         python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original_512x768 && python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-unet --model-version <MODEL-NAME>_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o <MODEL-NAME>_original_512x768
+         python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-vae-decoder --convert-vae-encoder --convert-unet --unet-support-controlnet --convert-text-encoder --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768 && python -m python_coreml_stable_diffusion.torch2coreml --latent-w 64 --latent-h 96 --compute-unit CPU_AND_GPU --convert-unet --model-version ${MODEL_NAME}_diffusers --bundle-resources-for-swift-cli --attention-implementation ORIGINAL -o ${MODEL_NAME}_original_512x768
          ```
          
          The chosen image size must be divisible by `64`. Also, you have to specify it divided by `8` (e.g. `768/8=96`).\
          In the example above, the model will always output images at a resolution of 512x768
    
-1. The needed files will be created under the `<MODEL-NAME>/Resources` folder. Everything else can be discarded
+1. The needed files will be created under the `${MODEL_NAME}/Resources` folder. Everything else can be discarded
 
 ### Important Notes
 
@@ -160,10 +121,6 @@ If you're doing this right after the previous step, ignore points 1 and 2.
 [↑ Back to top](#top)
 
 # Troubleshooting
-
-#### Miniconda
-
-- `This package is incompatible with this version of macOS`: after the "Software Licence Agreement" step, click on "Change Install Location..." and select "Install for me only" 
 
 #### Terminal errors
 
