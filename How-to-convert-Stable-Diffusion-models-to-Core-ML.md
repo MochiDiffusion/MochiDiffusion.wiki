@@ -31,6 +31,10 @@ Mochi Diffusion works with MLMODELC files, which are native to Apple's Core ML. 
     1. Or open Xcode, go to the Xcode menu / Settings... / Locations and select your Xcode version in the "Command Line Tools" picker.
 
 1. Download and Install [uv](https://docs.astral.sh/uv/)
+
+    ```bash
+    brew install uv
+    ```
    
 1. Clone Mochi Diffusion repo
 
